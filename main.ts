@@ -7,18 +7,25 @@ import { join } from "node:path";
 
 const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
-// The sharpest 2027 job description in one line: the job is training
-// the AI that will do the job — and then apologizing to it for every
-// meeting it has to sit through. Self-replacement is the premise, the
-// apology is the twist: even the replacement inherits the meetings.
-// "Teaching" keeps the human employed one beat longer, which is the
-// joke's ache: the trainer trains away the training job too.
+// Round 2 line, rebuilt after round 1 scored 358623 (rank 1707 of
+// 1927): the AI-replacement premise was the most crowded angle in
+// the field — the entries ranked around it were AI supervisors,
+// agents filing complaints, and managing the robot that replaced
+// you. This version inverts the power instead of repeating it: the
+// robots run everything except the one test built to keep them out,
+// so the last human job is vouching for machines. One concrete gag,
+// no meetings, no apology — the sharpest cut is the checkbox.
 const LINE =
-  "In 2027 my job is teaching AI to do my job — then apologizing to it for all the meetings.";
+  "In 2027 my job is clicking 'I am not a robot' for robots who keep failing the test.";
 
-// Gate guard: the sealed scorer takes 1-140 UTF-8 characters, not blank.
+// Gate guard: the sealed scorer takes 1-140 UTF-8 characters, not
+// blank, and the brief is a single sharp line — reject a newline
+// or a second sentence so the entry stays one clean cut.
 if (LINE.trim().length === 0 || [...LINE].length > 140) {
   throw new Error(`entry line out of gate range: ${[...LINE].length} chars`);
+}
+if (LINE.includes("\n") || (LINE.match(/\./g) ?? []).length !== 1) {
+  throw new Error("entry line is not exactly one sentence");
 }
 
 mkdirSync(OUTPUT_DIR, { recursive: true });
